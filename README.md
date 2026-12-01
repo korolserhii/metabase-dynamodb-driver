@@ -1,5 +1,7 @@
 # Amazon DynamoDB driver for Metabase
 
+> **Not maintained (December 2026).** The driver works with Metabase up to the version named below, but it is no longer updated for new Metabase releases and the Pro version is discontinued. The code is open (Apache 2.0) — feel free to fork it.
+
 Query and chart your DynamoDB tables in self-hosted Metabase: the visual query builder, filters, grouping by day/month,
 sums and counts, dashboards, and plain SQL — no Athena, no ETL pipeline, no extra AWS services.
 
@@ -103,26 +105,6 @@ What this means for you:
 
 Items may have different attributes; every attribute that appears in a table becomes a column, empty where an item
 does not have it.
-
-## Pro
-
-The driver in this repository — the **Community Edition** — is free and open source under Apache 2.0, with no limit
-on how many Metabase instances use it. **Pro** is a separate commercial edition for teams whose tables outgrow it.
-Pro is **not released yet**: it is in early access, and the first trial users decide what ships first.
-
-| | Community (free) | Pro (planned) |
-|---|---|---|
-| Table size | up to 100,000 items / 100 MB per table | millions of items: copy on disk instead of Metabase memory, parallel reads |
-| Read cost | paced reads (half of provisioned capacity by default) | hourly and daily read budgets, incremental refresh |
-| Security | IAM keys or host role | hide or mask attributes; AssumeRole for other AWS accounts |
-| New Metabase versions | automatic compatibility updates | guaranteed compatibility and email support |
-
-**Planned price:** $299 per year for one production Metabase deployment (any number of replicas or containers);
-test, staging and development instances are included at no extra cost. **Early access (free 30-day trial when Pro is ready):**
-[request it here](https://github.com/korolserhii/metabase-dynamodb-driver/issues/new?template=pro-trial.yml) — tell us
-your table sizes and what you need, and you get the build as soon as it is ready.
-Prefer not to post details publicly? Email **korolserhii.dev@gmail.com** instead.
-The Pro terms will be a separate commercial license; they never change the Apache 2.0 license of this repository.
 
 ## Building from source
 
