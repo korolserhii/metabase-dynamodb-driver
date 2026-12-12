@@ -1,7 +1,5 @@
 # Amazon DynamoDB driver for Metabase
 
-> **Not maintained (December 2026).** The driver works with Metabase up to the version named below, but it is no longer updated for new Metabase releases and the Pro version is discontinued. The code is open (Apache 2.0) — feel free to fork it.
-
 Query and chart your DynamoDB tables in self-hosted Metabase: the visual query builder, filters, grouping by day/month,
 sums and counts, dashboards, and plain SQL — no Athena, no ETL pipeline, no extra AWS services.
 
