@@ -112,9 +112,21 @@
     (throw (ex-info (tru "These functions are not supported: {0}" (str/join ", " (distinct (map str/upper-case found))))
                     {:type driver-api/qp.error-type.db}))))
 
+(defn- native-sql
+  "The SQL text of a native query in either shape. Metabase 0.66 hands :sql-jdbc drivers MBQL 5 queries
+  ({:stages [{:native \"SELECT ...\"}]}) instead of the legacy {:native {:query ...}}: reading only the legacy path
+  gave nil, so no table was refreshed before a query and the function check saw nothing."
+  ^String [query]
+  (let [legacy (get-in query [:native :query])
+        mbql5  (some-> query :stages last :native)]
+    (cond
+      (string? legacy) legacy
+      (string? mbql5)  mbql5
+      :else            nil)))
+
 (defmethod driver/execute-reducible-query :dynamodb
   [driver query context respond]
-  (let [sql     (get-in query [:native :query])
+  (let [sql     (native-sql query)
         details (driver.conn/effective-details (driver-api/database (driver-api/metadata-provider)))]
     (check-sql! sql)
     (mirror/ensure-tables! details (mirror/tables-referenced-by details sql))
